@@ -12,7 +12,7 @@ const getSecret = () => {
 
 export const signToken = (user) =>
   jwt.sign(
-    { sub: user.id, email: user.email, username: user.username },
+    { sub: user.id, email: user.email, username: user.username, role: user.role || "streamer" },
     getSecret(),
     { expiresIn: process.env.JWT_EXPIRES_IN || "7d" }
   );

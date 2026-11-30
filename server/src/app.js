@@ -10,6 +10,7 @@ import { Server } from "socket.io";
 import auth from "./routes/auth.js";
 import streamer from "./routes/streamer.js";
 import donation from "./routes/donation.js";
+import admin from "./routes/admin.js";
 const app = express();
 const httpServer = createServer(app);
 
@@ -72,6 +73,7 @@ app.get("/favicon.ico", (req, res) => res.status(204).end());
 app.use("/api/auth", auth);
 app.use('/api/streamer', streamer);
 app.use('/api/donations', donation);
+app.use('/api/admin', admin);
 
 // Global error handler
 app.use((err, req, res, next) => {

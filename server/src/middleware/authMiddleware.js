@@ -35,6 +35,7 @@ export const auth = async (req, res, next) => {
       id: user.id,
       email: user.email,
       username: user.profile.username,
+      role: user.role || "streamer",
       created_at: user.createdAt,
     };
     req.profile = { ...user.profile, email: user.email };
@@ -43,6 +44,15 @@ export const auth = async (req, res, next) => {
     console.error("Auth middleware error:", err.message);
     res.status(500).json({ error: "Authentication failed" });
   }
+};
+
+export const adminAuth = (req, res, next) => {
+  auth(req, res, () => {
+    if (String(req.user?.role || "").toLowerCase() !== "admin") {
+      return res.status(403).json({ error: "Access denied. Admin privileges required." });
+    }
+    next();
+  });
 };
 
 export default auth;

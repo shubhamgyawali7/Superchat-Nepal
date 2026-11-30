@@ -7,16 +7,21 @@ import { useAuth } from "@/hooks/useAuth";
 import Icon from "@/components/common/Icon";
 import { Alert01Icon } from "@hugeicons/core-free-icons";
 
+const getLoginDestination = (account) =>
+  String(account?.role || "").toLowerCase() === "admin" ? "/admin" : "/dashboard";
+
 export default function LoginPage() {
   const router = useRouter();
-  const { login, user, error: authError } = useAuth();
+  const { login, user, loading: authLoading, error: authError } = useAuth();
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (user) router.push("/dashboard");
-  }, [user, router]);
+    if (!authLoading && !isLoading && user) {
+      router.replace(getLoginDestination(user));
+    }
+  }, [authLoading, isLoading, user, router]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -33,7 +38,7 @@ export default function LoginPage() {
     setError("");
     const result = await login(email, password);
     if (result.success) {
-      router.push("/dashboard");
+      router.replace(getLoginDestination(result.user));
     } else {
       setError(result.error || "Login failed");
       setIsLoading(false);

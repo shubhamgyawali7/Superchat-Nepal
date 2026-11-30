@@ -21,6 +21,7 @@ const publicUser = (user) => ({
   id: user.id,
   email: user.email,
   username: user.profile?.username,
+  role: user.role || "streamer",
   created_at: user.createdAt,
 });
 
@@ -76,7 +77,7 @@ export const register = async (req, res) => {
 
     const user = await prisma.$transaction(async (tx) => {
       const createdUser = await tx.user.create({
-        data: { email, passwordHash },
+        data: { email, passwordHash, role: "streamer" },
       });
 
       await tx.profile.create({

@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/useToast";
 import { QRCodeCanvas } from "qrcode.react";
 import Icon from "@/components/common/Icon";
@@ -22,6 +23,7 @@ import {
   ArrowRight01Icon,
   Invoice01Icon,
   SparklesIcon,
+  Logout01Icon,
 } from "@hugeicons/core-free-icons";
 
 export default function DashboardClient({
@@ -33,9 +35,20 @@ export default function DashboardClient({
   recentOverlayUrl,
   donationUrl,
 }) {
+  const { logout } = useAuth();
   const { addToast } = useToast();
   const [isTesting, setIsTesting] = useState(false);
   const [showQRModal, setShowQRModal] = useState(false);
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+    } catch (err) {
+      console.error("Logout error:", err);
+    } finally {
+      window.location.href = "/login";
+    }
+  };
 
   const qrRef = useRef(null);
 
@@ -122,7 +135,7 @@ export default function DashboardClient({
         </div>
 
         {/* Header Action Controls */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center flex-wrap gap-2.5">
           <ThemeToggle />
 
           <a
@@ -142,6 +155,15 @@ export default function DashboardClient({
           >
             <Icon icon={Tv01Icon} size={15} />
             <span>{isTesting ? "Testing..." : "Test OBS Alert"}</span>
+          </button>
+
+          <button
+            onClick={handleLogout}
+            className="inline-flex items-center gap-1.5 px-3 py-2 bg-red-50 dark:bg-red-500/10 hover:bg-red-100 dark:hover:bg-red-500/20 text-red-600 dark:text-red-400 border border-red-200/70 dark:border-red-500/20 text-xs font-semibold rounded-xl transition-colors shadow-2xs"
+            title="Sign Out"
+          >
+            <Icon icon={Logout01Icon} size={14} />
+            <span className="hidden sm:inline">Sign Out</span>
           </button>
         </div>
       </header>

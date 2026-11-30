@@ -15,6 +15,8 @@ import {
   Logout01Icon,
   Menu01Icon,
   Cancel01Icon,
+  Shield01Icon,
+  UserGroupIcon,
 } from "@hugeicons/core-free-icons";
 
 const menuItems = [
@@ -34,6 +36,8 @@ export default function Sidebar() {
       await logout();
     } catch (err) {
       console.error("Logout failed:", err);
+    } finally {
+      window.location.href = "/login";
     }
   };
 
@@ -59,31 +63,33 @@ export default function Sidebar() {
 
       {/* Sidebar Desktop Dock / Mobile Drawer */}
       <aside
-        className={`fixed md:sticky top-0 left-0 z-50 md:z-30 w-20 h-screen bg-white dark:bg-[#11131A] border-r border-[#E5EAF1] dark:border-[#222736] flex flex-col items-center justify-between py-6 px-3 select-none transition-transform duration-200 ease-in-out ${
-          isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
-        }`}
+        className={`fixed md:sticky top-0 left-0 z-50 md:z-30 w-64 md:w-20 h-screen bg-white dark:bg-[#11131A] border-r border-[#E5EAF1] dark:border-[#222736] flex flex-col justify-between py-6 px-3 select-none transition-transform duration-200 ease-in-out ${isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
+          }`}
       >
         {/* Top: Logo & Main Navigation */}
         <div className="flex flex-col items-center space-y-6 w-full">
           {/* Logo Squircle */}
           <Link
             href="/"
-            className="w-11 h-11 rounded-xl bg-orange-50 dark:bg-orange-500/10 border border-orange-200/80 dark:border-orange-500/20 flex items-center justify-center p-2 transition-all hover:scale-105 group relative"
+            className="w-full md:w-11 h-11 rounded-xl bg-orange-50 dark:bg-orange-500/10 border border-orange-200/80 dark:border-orange-500/20 flex items-center px-3 md:px-0 md:justify-center gap-3 transition-all hover:scale-[1.02] md:hover:scale-105 group relative"
             aria-label="Superchat Nepal Home"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo.png"
               alt="Logo"
-              className="w-full h-full object-contain filter drop-shadow-sm"
+              className="w-6 h-6 md:w-7 md:h-7 object-contain filter drop-shadow-sm shrink-0"
             />
+            <span className="md:hidden font-heading font-extrabold text-sm tracking-tight text-[#1D1D20] dark:text-[#F4F5F8]">
+              Superchat<span className="text-[#FF4D0A]">.np</span>
+            </span>
             {/* Tooltip */}
-            <span className="absolute left-[calc(100%+14px)] bg-zinc-900 text-white dark:bg-zinc-800 text-xs font-semibold px-2.5 py-1 rounded-md opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-md">
+            <span className="hidden md:block absolute left-[calc(100%+14px)] bg-zinc-900 text-white dark:bg-zinc-800 text-xs font-semibold px-2.5 py-1 rounded-md opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-md">
               Superchat Nepal
             </span>
           </Link>
 
-          <div className="w-8 h-[1px] bg-[#E5EAF1] dark:bg-[#222736]" />
+          <div className="w-full md:w-8 h-[1px] bg-[#E5EAF1] dark:bg-[#222736]" />
 
           {/* Navigation Items */}
           <nav className="flex flex-col items-center space-y-2.5 w-full">
@@ -94,18 +100,20 @@ export default function Sidebar() {
                   key={item.path}
                   href={item.path}
                   onClick={() => setIsOpen(false)}
-                  className={`relative w-11 h-11 rounded-xl flex items-center justify-center transition-all group ${
-                    isActive
-                      ? "bg-orange-50 dark:bg-orange-500/15 text-[#FF4D0A] border border-orange-200/80 dark:border-orange-500/30 shadow-xs font-bold"
-                      : "text-[#777B87] dark:text-[#949AA8] hover:text-[#1D1D20] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-[#181C28]"
-                  }`}
+                  className={`relative w-full md:w-11 h-11 px-3 md:px-0 rounded-xl flex items-center md:justify-center gap-3 transition-all group ${isActive
+                    ? "bg-orange-50 dark:bg-orange-500/15 text-[#FF4D0A] border border-orange-200/80 dark:border-orange-500/30 shadow-xs font-bold"
+                    : "text-[#777B87] dark:text-[#949AA8] hover:text-[#1D1D20] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-[#181C28]"
+                    }`}
                   aria-label={item.name}
                 >
-                  <Icon icon={item.icon} size={20} />
+                  <Icon icon={item.icon} size={20} className="shrink-0" />
+                  <span className="md:hidden text-xs font-semibold whitespace-nowrap truncate">
+                    {item.name}
+                  </span>
 
                   {/* Active Indicator Pip */}
                   {isActive && (
-                    <span className="absolute -left-3 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full bg-[#FF4D0A]" />
+                    <span className="hidden md:block absolute -left-3 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full bg-[#FF4D0A]" />
                   )}
 
                   {/* Notification Dot */}
@@ -113,52 +121,99 @@ export default function Sidebar() {
                     <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-[#11131A]" />
                   )}
 
-                  {/* Hover Tooltip */}
-                  <span className="absolute left-[calc(100%+14px)] bg-zinc-900 text-white dark:bg-zinc-800 text-xs font-semibold px-2.5 py-1 rounded-md opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-md">
+                  {/* Hover Tooltip (desktop only) */}
+                  <span className="hidden md:block absolute left-[calc(100%+14px)] bg-zinc-900 text-white dark:bg-zinc-800 text-xs font-semibold px-2.5 py-1 rounded-md opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-md">
                     {item.name}
                   </span>
                 </Link>
               );
             })}
+
+            {/* Switch to Superadmin Portal */}
+            {user?.role === "admin" && (
+              <Link
+                href="/admin"
+                onClick={() => setIsOpen(false)}
+                className="relative w-full md:w-11 h-11 px-3 md:px-0 rounded-xl flex items-center md:justify-center gap-3 transition-all text-violet-600 dark:text-violet-400 bg-violet-50 dark:bg-violet-500/15 hover:bg-violet-100 dark:hover:bg-violet-500/25 border border-violet-200/80 dark:border-violet-500/30 group font-bold shadow-2xs"
+                aria-label="Superadmin Portal"
+              >
+                <Icon icon={Shield01Icon} size={20} className="shrink-0" />
+                <span className="md:hidden text-xs font-semibold whitespace-nowrap truncate">
+                  Superadmin Portal
+                </span>
+                <span className="hidden md:block absolute left-[calc(100%+14px)] bg-zinc-900 text-white dark:bg-zinc-800 text-xs font-semibold px-2.5 py-1 rounded-md opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-md">
+                  Superadmin Portal
+                </span>
+              </Link>
+            )}
           </nav>
         </div>
 
-        {/* Bottom: OBS Status, Profile & Logout */}
-        <div className="flex flex-col items-center space-y-3.5 w-full">
-          {/* OBS Live Status Indicator */}
-          <div
-            className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group relative cursor-pointer"
-            title="OBS Status: Connected"
-          >
-            <Icon icon={Radio01Icon} size={17} className="animate-pulse" />
-            <span className="absolute left-[calc(100%+14px)] bg-zinc-900 text-white dark:bg-zinc-800 text-xs font-semibold px-2.5 py-1 rounded-md opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-md">
-              OBS Live: Connected
-            </span>
-          </div>
-
-          {/* User Avatar */}
-          <div className="relative group cursor-pointer">
-            <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#1A1E2B] border border-[#E5EAF1] dark:border-[#222736] text-[#1D1D20] dark:text-[#F4F5F8] font-bold text-xs flex items-center justify-center transition-colors group-hover:border-orange-300 dark:group-hover:border-orange-500/40">
-              {user?.username ? user.username.charAt(0).toUpperCase() : "S"}
+        {/* Bottom Section: Mobile vs Desktop */}
+        <div className="w-full">
+          {/* Mobile Profile & Logout Bar */}
+          <div className="md:hidden w-full pt-4 border-t border-[#E5EAF1] dark:border-[#222736] space-y-3 pb-2">
+            <div className="flex items-center gap-3 px-1">
+              <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#1A1E2B] border border-[#E5EAF1] dark:border-[#222736] text-[#1D1D20] dark:text-[#F4F5F8] font-bold text-xs flex items-center justify-center shrink-0">
+                {user?.username ? user.username.charAt(0).toUpperCase() : "S"}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-bold text-[#1D1D20] dark:text-[#F4F5F8] truncate">
+                  {user?.username || "Streamer"}
+                </p>
+                <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  OBS Active
+                </p>
+              </div>
             </div>
-            {/* Tooltip */}
-            <span className="absolute left-[calc(100%+14px)] bg-zinc-900 text-white dark:bg-zinc-800 text-xs font-semibold px-2.5 py-1 rounded-md opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-md">
-              @{user?.username || "Streamer"}
-            </span>
+
+            <button
+              onClick={handleLogout}
+              className="w-full py-2.5 px-3 rounded-xl text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 hover:bg-red-100 dark:hover:bg-red-500/20 text-xs font-semibold flex items-center justify-center gap-2 border border-red-200/60 dark:border-red-500/20 transition-colors"
+            >
+              <Icon icon={Logout01Icon} size={15} />
+              <span>Sign Out</span>
+            </button>
           </div>
 
-          {/* Logout Button */}
-          <button
-            onClick={handleLogout}
-            className="w-10 h-10 rounded-xl text-[#777B87] dark:text-[#949AA8] hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 flex items-center justify-center transition-colors group relative"
-            title="Sign Out"
-            aria-label="Sign Out"
-          >
-            <Icon icon={Logout01Icon} size={18} />
-            <span className="absolute left-[calc(100%+14px)] bg-zinc-900 text-white dark:bg-zinc-800 text-xs font-semibold px-2.5 py-1 rounded-md opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-md">
-              Sign Out
-            </span>
-          </button>
+          {/* Desktop Dock Bottom: OBS Status, Profile & Logout */}
+          <div className="hidden md:flex flex-col items-center space-y-3.5 w-full pb-8">
+            {/* OBS Live Status Indicator */}
+            <div
+              className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group relative cursor-pointer"
+              title="OBS Status: Connected"
+            >
+              <Icon icon={Radio01Icon} size={17} className="animate-pulse" />
+              <span className="absolute left-[calc(100%+14px)] bg-zinc-900 text-white dark:bg-zinc-800 text-xs font-semibold px-2.5 py-1 rounded-md opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-md">
+                OBS Live: Connected
+              </span>
+            </div>
+
+            {/* User Avatar */}
+            <div className="relative group cursor-pointer">
+              <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#1A1E2B] border border-[#E5EAF1] dark:border-[#222736] text-[#1D1D20] dark:text-[#F4F5F8] font-bold text-xs flex items-center justify-center transition-colors group-hover:border-orange-300 dark:group-hover:border-orange-500/40">
+                {user?.username ? user.username.charAt(0).toUpperCase() : "S"}
+              </div>
+              {/* Tooltip */}
+              <span className="absolute left-[calc(100%+14px)] bg-zinc-900 text-white dark:bg-zinc-800 text-xs font-semibold px-2.5 py-1 rounded-md opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-md">
+                @{user?.username || "Streamer"}
+              </span>
+            </div>
+
+            {/* Logout Button */}
+            <button
+              onClick={handleLogout}
+              className="w-10 h-10 rounded-xl text-[#777B87] dark:text-[#949AA8] hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 border border-transparent hover:border-red-200/60 dark:hover:border-red-500/20 flex items-center justify-center transition-colors group relative cursor-pointer"
+              title="Sign Out"
+              aria-label="Sign Out"
+            >
+              <Icon icon={Logout01Icon} size={18} />
+              <span className="absolute left-[calc(100%+14px)] bg-zinc-900 text-white dark:bg-zinc-800 text-xs font-semibold px-2.5 py-1 rounded-md opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-md">
+                Sign Out
+              </span>
+            </button>
+          </div>
         </div>
       </aside>
 

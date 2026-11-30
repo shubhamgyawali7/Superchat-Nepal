@@ -107,7 +107,7 @@ export function useAuth() {
 
       setUser(data.user ?? null);
       setProfile(data.profile ?? null);
-      return { success: true };
+      return { success: true, user: data.user, profile: data.profile };
     } catch (err) {
       setError(err.message);
       return { success: false, error: err.message };
