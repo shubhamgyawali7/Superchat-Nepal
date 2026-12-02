@@ -97,14 +97,14 @@ function DonateSuccessContent() {
 
   if (status === "checking") {
     return (
-      <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-6 selection:bg-violet-900">
-        <div className="w-full max-w-lg text-center space-y-6">
-          <div className="w-12 h-12 border-2 border-zinc-700 border-t-violet-500 rounded-full animate-spin mx-auto" />
-          <div className="space-y-2">
-            <h2 className="text-2xl font-heading font-black tracking-tight uppercase text-white">
+      <div className="min-h-screen bg-[#FAF7F1] dark:bg-[#0B0D13] text-[#1D1D20] dark:text-[#F4F5F8] flex flex-col items-center justify-center p-6">
+        <div className="w-full max-w-md text-center space-y-5">
+          <div className="w-10 h-10 border-2 border-[#E5EAF1] dark:border-[#222736] border-t-[#FF4D0A] rounded-full animate-spin mx-auto" />
+          <div className="space-y-1.5">
+            <h1 className="text-xl font-heading font-extrabold tracking-tight">
               Verifying Transaction
-            </h2>
-            <p className="text-sm text-zinc-400 font-medium">
+            </h1>
+            <p className="text-xs sm:text-sm text-[#777B87] dark:text-[#949AA8]">
               Connecting to payment gateway...
             </p>
           </div>
@@ -115,31 +115,33 @@ function DonateSuccessContent() {
 
   if (status === "failed") {
     return (
-      <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-6 selection:bg-zinc-800">
-        <div className="w-full max-w-lg text-center space-y-6">
-          <div className="w-16 h-16 bg-zinc-900 border border-zinc-800 rounded-2xl flex items-center justify-center mx-auto text-red-400">
-            <Icon icon={Alert01Icon} size={32} />
+      <div className="min-h-screen bg-[#FAF7F1] dark:bg-[#0B0D13] text-[#1D1D20] dark:text-[#F4F5F8] flex flex-col items-center justify-center p-6">
+        <div className="w-full max-w-md bg-white dark:bg-[#131620] border border-[#E5EAF1] dark:border-[#222736] rounded-2xl p-8 text-center space-y-6 shadow-xs">
+          <div className="w-14 h-14 bg-red-50 dark:bg-red-500/10 border border-red-200/80 dark:border-red-500/20 rounded-2xl flex items-center justify-center mx-auto text-red-600 dark:text-red-400">
+            <Icon icon={Alert01Icon} size={28} />
           </div>
 
-          <div className="space-y-2">
-            <h1 className="text-3xl font-heading font-black tracking-tight uppercase text-white">
-              Payment <span className="text-red-400">Failed</span>
+          <div className="space-y-1.5">
+            <h1 className="text-2xl font-heading font-extrabold tracking-tight">
+              Payment Failed
             </h1>
-            <p className="text-sm text-zinc-400 font-medium max-w-md mx-auto">
+            <p className="text-xs sm:text-sm text-[#777B87] dark:text-[#949AA8] max-w-md mx-auto">
               {errorMsg || "We couldn't verify your transaction with the payment gateway."}
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 justify-center pt-4">
+          <div className="flex flex-col sm:flex-row gap-2.5 justify-center pt-1">
             <button
+              type="button"
               onClick={() => router.back()}
-              className="bg-red-500 hover:bg-red-600 text-white px-8 py-3.5 rounded-xl text-xs font-black uppercase tracking-wider transition-colors"
+              className="flex-1 bg-[#FF4D0A] hover:bg-[#E04307] text-white px-6 py-3 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
             >
               Try Again
             </button>
             <button
+              type="button"
               onClick={() => router.push(`/donate/${username}`)}
-              className="bg-zinc-900 border border-zinc-800 text-white px-8 py-3.5 rounded-xl text-xs font-black uppercase tracking-wider hover:bg-zinc-800 transition-colors"
+              className="flex-1 bg-slate-100 dark:bg-[#181C28] hover:bg-slate-200 dark:hover:bg-[#1E2333] border border-[#E5EAF1] dark:border-[#222736] text-[#1D1D20] dark:text-[#F4F5F8] px-6 py-3 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
             >
               Cancel
             </button>
@@ -150,50 +152,52 @@ function DonateSuccessContent() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-6 selection:bg-zinc-800">
-      <div className="w-full max-w-lg text-center space-y-8">
-        <div className="w-16 h-16 bg-zinc-900 border border-zinc-800 rounded-2xl flex items-center justify-center mx-auto text-emerald-400">
-          <Icon icon={CheckmarkCircle01Icon} size={32} />
+    <div className="min-h-screen bg-[#FAF7F1] dark:bg-[#0B0D13] text-[#1D1D20] dark:text-[#F4F5F8] flex flex-col items-center justify-center p-6">
+      <div className="w-full max-w-md bg-white dark:bg-[#131620] border border-[#E5EAF1] dark:border-[#222736] rounded-2xl p-8 text-center space-y-6 shadow-xs">
+        <div className="w-14 h-14 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/20 rounded-2xl flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400">
+          <Icon icon={CheckmarkCircle01Icon} size={28} />
         </div>
 
-        <div className="space-y-2">
-          <h1 className="text-3xl sm:text-4xl font-heading font-black tracking-tight uppercase text-white">
-            Donation <span className="text-emerald-400">Successful</span>
+        <div className="space-y-1.5">
+          <h1 className="text-2xl sm:text-3xl font-heading font-extrabold tracking-tight">
+            Donation Successful
           </h1>
-          <p className="text-sm text-zinc-400 font-medium max-w-md mx-auto">
+          <p className="text-xs sm:text-sm text-[#777B87] dark:text-[#949AA8] max-w-md mx-auto">
             Your support has been sent and will appear on stream instantly.
           </p>
         </div>
 
-        <div className="bg-zinc-950 border border-zinc-800 p-6 rounded-2xl">
-          <div className="space-y-4">
-            <div className="flex justify-between items-center pb-3 border-b border-zinc-800">
-              <span className="text-xs font-bold uppercase tracking-wider text-zinc-500">Supporter</span>
-              <span className="text-sm font-bold text-white">{donateData?.name || "Supporter"}</span>
+        <div className="bg-slate-50 dark:bg-[#181C28] border border-[#E5EAF1] dark:border-[#222736] p-5 rounded-xl">
+          <div className="space-y-3">
+            <div className="flex justify-between items-center pb-3 border-b border-[#E5EAF1] dark:border-[#222736]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#777B87] dark:text-[#949AA8]">Supporter</span>
+              <span className="text-sm font-bold">{donateData?.name || "Supporter"}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-xs font-bold uppercase tracking-wider text-zinc-500">Amount Sent</span>
-              <span className="text-2xl font-black text-emerald-400">रू {donateData?.amount || "0"}</span>
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#777B87] dark:text-[#949AA8]">Amount Sent</span>
+              <span className="text-2xl font-heading font-extrabold text-[#FF4D0A]">रू {donateData?.amount || "0"}</span>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+        <div className="flex flex-col sm:flex-row gap-2.5 justify-center">
           <button
+            type="button"
             onClick={() => router.push(`/donate/${username}`)}
-            className="bg-white hover:bg-zinc-200 text-black px-8 py-3.5 rounded-xl text-xs font-black uppercase tracking-wider transition-colors"
+            className="flex-1 bg-[#FF4D0A] hover:bg-[#E04307] text-white px-6 py-3 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
           >
             Support More
           </button>
           <button
+            type="button"
             onClick={() => router.push("/")}
-            className="bg-zinc-900 border border-zinc-800 text-white px-8 py-3.5 rounded-xl text-xs font-black uppercase tracking-wider hover:bg-zinc-800 transition-colors"
+            className="flex-1 bg-slate-100 dark:bg-[#181C28] hover:bg-slate-200 dark:hover:bg-[#1E2333] border border-[#E5EAF1] dark:border-[#222736] text-[#1D1D20] dark:text-[#F4F5F8] px-6 py-3 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
           >
             Go Home
           </button>
         </div>
 
-        <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest pt-4">
+        <p className="text-[11px] font-mono text-[#777B87] dark:text-[#949AA8] uppercase tracking-widest">
           Ref: {transactionRef}
         </p>
       </div>
@@ -205,8 +209,8 @@ export default function DonateSuccessPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-6">
-          <div className="w-12 h-12 border-2 border-zinc-700 border-t-violet-500 rounded-full animate-spin mx-auto" />
+        <div className="min-h-screen bg-[#FAF7F1] dark:bg-[#0B0D13] flex flex-col items-center justify-center p-6">
+          <div className="w-10 h-10 border-2 border-[#E5EAF1] dark:border-[#222736] border-t-[#FF4D0A] rounded-full animate-spin mx-auto" />
         </div>
       }
     >

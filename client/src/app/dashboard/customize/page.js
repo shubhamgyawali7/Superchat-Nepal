@@ -168,13 +168,14 @@ export default function CustomizePage() {
               <div className="flex items-center gap-2.5 pt-1">
                 <input
                   type="color"
-                  value={effectiveData.theme_color}
+                  value={/^#[\da-f]{6}$/i.test(effectiveData.theme_color) ? effectiveData.theme_color : "#FF4D0A"}
                   onChange={handleChange("theme_color")}
                   className="w-9 h-9 rounded-xl cursor-pointer bg-transparent border-0 p-0 shrink-0"
                   aria-label="Pick custom theme color"
                 />
                 <input
                   type="text"
+                  aria-label="Theme hex color code"
                   value={effectiveData.theme_color}
                   onChange={handleChange("theme_color")}
                   className="bg-slate-50 dark:bg-[#181C28] border border-[#E5EAF1] dark:border-[#222736] focus:border-[#FF4D0A] rounded-xl px-3.5 py-2 text-xs font-mono text-[#1D1D20] dark:text-[#F4F5F8] outline-none max-w-xs"

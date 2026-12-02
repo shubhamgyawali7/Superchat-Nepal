@@ -1,7 +1,9 @@
 import { cookies } from "next/headers";
 
 const SERVER_URL =
-  process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:5000";
+  process.env.INTERNAL_API_URL ||
+  process.env.NEXT_PUBLIC_SERVER_URL ||
+  "http://localhost:5000";
 
 export async function serverFetch(path, options = {}) {
   const cookieStore = await cookies();

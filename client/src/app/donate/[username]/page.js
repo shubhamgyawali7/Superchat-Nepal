@@ -9,11 +9,11 @@ import { ArrowLeft01Icon, CheckmarkCircle01Icon } from "@hugeicons/core-free-ico
 
 const DonationForm = dynamic(() => import("./DonationForm"), {
   loading: () => (
-    <div className="bg-zinc-950 border border-zinc-800 p-8 rounded-2xl space-y-6">
-      <Skeleton className="h-32 w-full rounded-xl" />
-      <Skeleton className="h-12 w-full rounded-xl" />
-      <Skeleton className="h-24 w-full rounded-xl" />
-      <Skeleton className="h-14 w-full rounded-xl" />
+    <div className="w-full rounded-3xl border border-[#e8e1d7] bg-white/90 p-6 sm:p-8 space-y-6">
+      <Skeleton className="h-32 w-full rounded-2xl bg-[#f0e6d8]" />
+      <Skeleton className="h-12 w-full rounded-xl bg-[#f0e6d8]" />
+      <Skeleton className="h-24 w-full rounded-xl bg-[#f0e6d8]" />
+      <Skeleton className="h-14 w-full rounded-xl bg-[#f0e6d8]" />
     </div>
   ),
 });

@@ -1,10 +1,10 @@
 "use client";
 import React from "react";
 
-export function Skeleton({ className, ...props }) {
+export function Skeleton({ className = "", ...props }) {
   return (
     <div
-      className={`animate-pulse rounded-md bg-white/5 ${className}`}
+      className={`animate-pulse rounded-md bg-slate-200/80 dark:bg-white/10 ${className}`}
       {...props}
     />
   );
@@ -29,9 +29,9 @@ export function SkeletonTable({ rows = 5, columns = 4 }) {
   );
 }
 
-export function SkeletonCard({ className }) {
+export function SkeletonCard({ className = "" }) {
   return (
-    <div className={`bg-slate-900/40 border border-white/5 p-6 rounded-2xl space-y-4 ${className}`}>
+    <div className={`bg-white dark:bg-[#131620] border border-[#E5EAF1] dark:border-[#222736] p-6 rounded-2xl space-y-4 ${className}`}>
       <Skeleton className="h-4 w-1/3" />
       <Skeleton className="h-8 w-2/3" />
       <Skeleton className="h-4 w-1/2" />

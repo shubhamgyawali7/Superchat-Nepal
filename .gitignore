@@ -11,6 +11,10 @@
 # Allow this .gitignore file itself
 !/.gitignore
 
+# Allow Docker and environment template files
+!/docker-compose.yml
+!/.env.example
+
 # ------------------------------------------------------------------------------
 # Global Exclusions
 # ------------------------------------------------------------------------------

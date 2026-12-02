@@ -1,14 +1,16 @@
 /** @type {import('next').NextConfig} */
 const serverUrl = process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:5000";
+const backendApiUrl = process.env.INTERNAL_API_URL || serverUrl;
 const serverHost = serverUrl.replace(/^https?:\/\//, "");
 const wsProtocol = serverUrl.startsWith("https") ? "wss" : "ws";
 
 const nextConfig = {
+  output: "standalone",
   async rewrites() {
     return [
       {
         source: "/api/:path*",
-        destination: `${serverUrl}/api/:path*`,
+        destination: `${backendApiUrl}/api/:path*`,
       },
     ];
   },

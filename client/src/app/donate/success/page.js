@@ -106,12 +106,12 @@ function DonateSuccessContent() {
 
   if (status === "checking") {
     return (
-      <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-6 text-center selection:bg-violet-900">
-        <div className="w-12 h-12 rounded-full border-2 border-zinc-700 border-t-violet-500 animate-spin mb-6" />
-        <h2 className="text-xl font-heading font-black uppercase tracking-tight text-white">
+      <div className="min-h-screen bg-[#FAF7F1] dark:bg-[#0B0D13] text-[#1D1D20] dark:text-[#F4F5F8] flex flex-col items-center justify-center p-6 text-center">
+        <div className="w-10 h-10 rounded-full border-2 border-[#E5EAF1] dark:border-[#222736] border-t-[#FF4D0A] animate-spin mb-5" />
+        <h1 className="text-xl font-heading font-extrabold tracking-tight">
           Verifying Payment
-        </h2>
-        <p className="text-xs text-zinc-400 mt-2">
+        </h1>
+        <p className="text-xs sm:text-sm text-[#777B87] dark:text-[#949AA8] mt-1.5">
           Connecting to payment gateway to confirm your superchat...
         </p>
       </div>
@@ -120,54 +120,63 @@ function DonateSuccessContent() {
 
   if (status === "failed") {
     return (
-      <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-6 text-center selection:bg-zinc-800">
-        <div className="w-16 h-16 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-red-400 mb-6 mx-auto">
-          <Icon icon={Alert01Icon} size={28} />
+      <div className="min-h-screen bg-[#FAF7F1] dark:bg-[#0B0D13] text-[#1D1D20] dark:text-[#F4F5F8] flex flex-col items-center justify-center p-6 text-center">
+        <div className="bg-white dark:bg-[#131620] border border-[#E5EAF1] dark:border-[#222736] rounded-2xl p-8 max-w-md w-full space-y-5 shadow-xs">
+          <div className="w-14 h-14 rounded-2xl bg-red-50 dark:bg-red-500/10 border border-red-200/80 dark:border-red-500/20 flex items-center justify-center text-red-600 dark:text-red-400 mx-auto">
+            <Icon icon={Alert01Icon} size={26} />
+          </div>
+          <div>
+            <h1 className="text-2xl font-heading font-extrabold tracking-tight text-[#1D1D20] dark:text-[#F4F5F8]">
+              Payment Not Completed
+            </h1>
+            <p className="text-xs sm:text-sm text-[#777B87] dark:text-[#949AA8] mt-2">
+              {errorMsg || "The transaction could not be verified."}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => router.back()}
+            className="w-full bg-[#FF4D0A] hover:bg-[#E04307] text-white px-6 py-3 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
+          >
+            Try Again
+          </button>
         </div>
-        <h1 className="text-2xl font-heading font-black uppercase text-red-400">
-          Payment Not Completed
-        </h1>
-        <p className="text-xs text-zinc-400 mt-2 max-w-sm mx-auto">
-          {errorMsg || "The transaction could not be verified."}
-        </p>
-        <button
-          onClick={() => router.back()}
-          className="mt-6 bg-red-500 hover:bg-red-600 text-white px-8 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-colors"
-        >
-          Try Again
-        </button>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-6 text-center selection:bg-zinc-800">
-      <div className="w-16 h-16 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-emerald-400 mb-6 mx-auto">
-        <Icon icon={CheckmarkCircle01Icon} size={28} />
-      </div>
+    <div className="min-h-screen bg-[#FAF7F1] dark:bg-[#0B0D13] text-[#1D1D20] dark:text-[#F4F5F8] flex flex-col items-center justify-center p-6 text-center">
+      <div className="bg-white dark:bg-[#131620] border border-[#E5EAF1] dark:border-[#222736] rounded-2xl p-8 max-w-md w-full space-y-6 shadow-xs">
+        <div className="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mx-auto">
+          <Icon icon={CheckmarkCircle01Icon} size={28} />
+        </div>
 
-      <h1 className="text-3xl font-heading font-black uppercase text-white">
-        Donation Verified
-      </h1>
-      <p className="text-xs text-zinc-400 mt-2 max-w-sm mx-auto">
-        Your superchat has been confirmed and delivered to the stream overlay.
-      </p>
+        <div>
+          <h1 className="text-2xl font-heading font-extrabold tracking-tight">
+            Donation Verified
+          </h1>
+          <p className="text-xs sm:text-sm text-[#777B87] dark:text-[#949AA8] mt-2">
+            Your superchat has been confirmed and delivered to the stream overlay.
+          </p>
+        </div>
 
-      <div className="flex items-center gap-3 mt-8">
-        {streamerName ? (
+        <div className="flex flex-col sm:flex-row items-center gap-2.5 pt-1">
+          {streamerName ? (
+            <Link
+              href={`/donate/${streamerName}`}
+              className="w-full sm:flex-1 bg-[#FF4D0A] hover:bg-[#E04307] text-white px-5 py-3 rounded-xl text-xs font-semibold transition-colors"
+            >
+              Send Another
+            </Link>
+          ) : null}
           <Link
-            href={`/donate/${streamerName}`}
-            className="bg-white hover:bg-zinc-200 text-black px-6 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-colors"
+            href="/"
+            className="w-full sm:flex-1 bg-slate-100 dark:bg-[#181C28] hover:bg-slate-200 dark:hover:bg-[#1E2333] border border-[#E5EAF1] dark:border-[#222736] text-[#1D1D20] dark:text-[#F4F5F8] px-5 py-3 rounded-xl text-xs font-semibold transition-colors"
           >
-            Send Another
+            Go Home
           </Link>
-        ) : null}
-        <Link
-          href="/"
-          className="bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors"
-        >
-          Go Home
-        </Link>
+        </div>
       </div>
     </div>
   );
@@ -177,8 +186,8 @@ export default function DonateSuccessPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-6">
-          <div className="w-12 h-12 rounded-full border-2 border-zinc-700 border-t-violet-500 animate-spin" />
+        <div className="min-h-screen bg-[#FAF7F1] dark:bg-[#0B0D13] flex flex-col items-center justify-center p-6">
+          <div className="w-10 h-10 rounded-full border-2 border-[#E5EAF1] dark:border-[#222736] border-t-[#FF4D0A] animate-spin" />
         </div>
       }
     >

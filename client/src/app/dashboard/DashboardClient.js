@@ -24,6 +24,9 @@ import {
   Invoice01Icon,
   SparklesIcon,
   Logout01Icon,
+  Notification01Icon,
+  ChartAverageIcon,
+  UserGroupIcon,
 } from "@hugeicons/core-free-icons";
 
 export default function DashboardClient({
@@ -120,17 +123,17 @@ export default function DashboardClient({
       {/* 1. CLEAN HEADER */}
       <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5EAF1] dark:border-[#222736]">
         <div>
-          <div className="flex items-center gap-2 mb-1">
+          <div className="flex flex-wrap items-center gap-2 mb-1">
             <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#1D1D20] dark:text-[#F4F5F8] tracking-tight">
               Welcome back, <span className="text-[#FF4D0A]">{user.username}</span>
             </h1>
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-[11px] font-semibold">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              OBS Online
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-[11px] font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              OBS Ready
             </span>
           </div>
           <p className="text-xs sm:text-sm text-[#777B87] dark:text-[#949AA8]">
-            Your live stream donation link and overlay alerts are active.
+            Manage your donation link, overlay alerts, and recent supporter activity.
           </p>
         </div>
 
@@ -149,17 +152,19 @@ export default function DashboardClient({
           </a>
 
           <button
+            type="button"
             onClick={sendTestAlert}
             disabled={isTesting}
-            className="inline-flex items-center gap-1.5 bg-[#FF4D0A] hover:bg-[#E04307] active:scale-98 text-white px-3.5 py-2 rounded-xl text-xs font-semibold transition-all shadow-xs disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 bg-[#FF4D0A] hover:bg-[#E04307] active:scale-98 text-white px-3.5 py-2 rounded-xl text-xs font-semibold transition-all shadow-xs disabled:opacity-50 cursor-pointer"
           >
             <Icon icon={Tv01Icon} size={15} />
             <span>{isTesting ? "Testing..." : "Test OBS Alert"}</span>
           </button>
 
           <button
+            type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 px-3 py-2 bg-red-50 dark:bg-red-500/10 hover:bg-red-100 dark:hover:bg-red-500/20 text-red-600 dark:text-red-400 border border-red-200/70 dark:border-red-500/20 text-xs font-semibold rounded-xl transition-colors shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-3 py-2 bg-red-50 dark:bg-red-500/10 hover:bg-red-100 dark:hover:bg-red-500/20 text-red-600 dark:text-red-400 border border-red-200/70 dark:border-red-500/20 text-xs font-semibold rounded-xl transition-colors shadow-2xs cursor-pointer"
             title="Sign Out"
           >
             <Icon icon={Logout01Icon} size={14} />
@@ -183,7 +188,7 @@ export default function DashboardClient({
           label="Total Superchats"
           value={donorCount.toLocaleString()}
           subtext="Verified supporter donations"
-          icon={Invoice01Icon}
+          icon={UserGroupIcon}
           iconColor="text-emerald-600 dark:text-emerald-400"
           iconBg="bg-emerald-50 dark:bg-emerald-500/10"
         />
@@ -192,14 +197,14 @@ export default function DashboardClient({
           prefix="रू"
           value={avgAmount.toLocaleString()}
           subtext="Per donation"
-          icon={Invoice01Icon}
+          icon={ChartAverageIcon}
           iconColor="text-sky-600 dark:text-sky-400"
           iconBg="bg-sky-50 dark:bg-sky-500/10"
         />
         <StatCard
-          label="OBS Alert Latency"
-          value="< 100ms"
-          subtext="WebSocket real-time sync"
+          label="Overlay Sync"
+          value="WebSocket"
+          subtext="Real-time OBS browser source"
           icon={Radio01Icon}
           iconColor="text-violet-600 dark:text-violet-400"
           iconBg="bg-violet-50 dark:bg-violet-500/10"
@@ -209,58 +214,61 @@ export default function DashboardClient({
       {/* 3. PRIMARY QUICK ACTIONS */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {/* Action 1: QR Code */}
-        <div
+        <button
+          type="button"
           onClick={() => setShowQRModal(true)}
-          className="bg-white dark:bg-[#131620] hover:border-orange-300 dark:hover:border-orange-500/40 border border-[#E5EAF1] dark:border-[#222736] rounded-2xl p-4 flex items-center gap-3.5 cursor-pointer transition-all hover:shadow-xs group"
+          className="w-full text-left bg-white dark:bg-[#131620] hover:border-orange-300 dark:hover:border-orange-500/40 border border-[#E5EAF1] dark:border-[#222736] rounded-2xl p-4 flex items-center gap-3.5 cursor-pointer transition-all hover:shadow-xs group"
         >
           <div className="w-10 h-10 rounded-xl bg-orange-50 dark:bg-orange-500/10 text-[#FF4D0A] flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
             <Icon icon={QrCodeIcon} size={20} />
           </div>
           <div className="flex-1 min-w-0">
-            <h2 className="text-sm font-semibold text-[#1D1D20] dark:text-[#F4F5F8] group-hover:text-[#FF4D0A] transition-colors truncate">
+            <span className="block text-sm font-semibold text-[#1D1D20] dark:text-[#F4F5F8] group-hover:text-[#FF4D0A] transition-colors truncate">
               Show QR Code
-            </h2>
-            <p className="text-xs text-[#777B87] dark:text-[#949AA8] truncate">
+            </span>
+            <span className="block text-xs text-[#777B87] dark:text-[#949AA8] truncate">
               Display or download on-stream QR
-            </p>
+            </span>
           </div>
-        </div>
+        </button>
 
         {/* Action 2: Copy Overlay URL */}
-        <div
+        <button
+          type="button"
           onClick={copyOverlayPath}
-          className="bg-white dark:bg-[#131620] hover:border-violet-300 dark:hover:border-violet-500/40 border border-[#E5EAF1] dark:border-[#222736] rounded-2xl p-4 flex items-center gap-3.5 cursor-pointer transition-all hover:shadow-xs group"
+          className="w-full text-left bg-white dark:bg-[#131620] hover:border-violet-300 dark:hover:border-violet-500/40 border border-[#E5EAF1] dark:border-[#222736] rounded-2xl p-4 flex items-center gap-3.5 cursor-pointer transition-all hover:shadow-xs group"
         >
           <div className="w-10 h-10 rounded-xl bg-violet-50 dark:bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
             <Icon icon={Tv01Icon} size={20} />
           </div>
           <div className="flex-1 min-w-0">
-            <h2 className="text-sm font-semibold text-[#1D1D20] dark:text-[#F4F5F8] group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors truncate">
+            <span className="block text-sm font-semibold text-[#1D1D20] dark:text-[#F4F5F8] group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors truncate">
               Copy OBS Browser Source
-            </h2>
-            <p className="text-xs text-[#777B87] dark:text-[#949AA8] truncate">
+            </span>
+            <span className="block text-xs text-[#777B87] dark:text-[#949AA8] truncate">
               800 × 600 px alert box URL
-            </p>
+            </span>
           </div>
-        </div>
+        </button>
 
         {/* Action 3: Copy Donation Link */}
-        <div
+        <button
+          type="button"
           onClick={copyDonationPath}
-          className="bg-white dark:bg-[#131620] hover:border-sky-300 dark:hover:border-sky-500/40 border border-[#E5EAF1] dark:border-[#222736] rounded-2xl p-4 flex items-center gap-3.5 cursor-pointer transition-all hover:shadow-xs group"
+          className="w-full text-left bg-white dark:bg-[#131620] hover:border-sky-300 dark:hover:border-sky-500/40 border border-[#E5EAF1] dark:border-[#222736] rounded-2xl p-4 flex items-center gap-3.5 cursor-pointer transition-all hover:shadow-xs group"
         >
           <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
             <Icon icon={Share01Icon} size={20} />
           </div>
           <div className="flex-1 min-w-0">
-            <h2 className="text-sm font-semibold text-[#1D1D20] dark:text-[#F4F5F8] group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors truncate">
+            <span className="block text-sm font-semibold text-[#1D1D20] dark:text-[#F4F5F8] group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors truncate">
               Copy Public Donation Link
-            </h2>
-            <p className="text-xs text-[#777B87] dark:text-[#949AA8] truncate">
+            </span>
+            <span className="block text-xs text-[#777B87] dark:text-[#949AA8] truncate">
               Share in stream description &amp; chat
-            </p>
+            </span>
           </div>
-        </div>
+        </button>
       </div>
 
       {/* 4. MAIN 2-COLUMN SECTION: RECENT SUPERCHATS & OBS SETUP */}
@@ -314,12 +322,6 @@ export default function DashboardClient({
                       <Icon icon={Clock01Icon} size={12} />
                       {new Date(d.created_at || d.createdAt).toLocaleDateString()}
                     </span>
-                    <button
-                      onClick={sendTestAlert}
-                      className="text-xs font-semibold text-[#FF4D0A] hover:text-[#E04307] transition-colors"
-                    >
-                      Replay Alert
-                    </button>
                   </div>
                 </div>
               ))}
@@ -378,17 +380,20 @@ export default function DashboardClient({
 
             <div className="flex items-center gap-2 pt-1">
               <button
+                type="button"
                 onClick={copyOverlayPath}
-                className="flex-1 py-2 bg-slate-100 dark:bg-[#181C28] hover:bg-slate-200 dark:hover:bg-[#1E2333] text-[#1D1D20] dark:text-[#F4F5F8] text-xs font-semibold rounded-xl transition-colors text-center border border-[#E5EAF1] dark:border-[#222736]"
+                className="flex-1 py-2 bg-slate-100 dark:bg-[#181C28] hover:bg-slate-200 dark:hover:bg-[#1E2333] text-[#1D1D20] dark:text-[#F4F5F8] text-xs font-semibold rounded-xl transition-colors text-center border border-[#E5EAF1] dark:border-[#222736] cursor-pointer"
               >
                 Copy Overlay URL
               </button>
               <button
+                type="button"
                 onClick={sendTestAlert}
                 disabled={isTesting}
-                className="px-4 py-2 bg-[#FF4D0A] hover:bg-[#E04307] active:scale-95 text-white text-xs font-semibold rounded-xl transition-all shadow-xs disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#FF4D0A] hover:bg-[#E04307] active:scale-95 text-white text-xs font-semibold rounded-xl transition-all shadow-xs disabled:opacity-50 cursor-pointer"
               >
-                {isTesting ? "Testing..." : "Test 🔔"}
+                <Icon icon={Notification01Icon} size={14} />
+                <span>{isTesting ? "Testing..." : "Test Alert"}</span>
               </button>
             </div>
           </div>
@@ -452,6 +457,9 @@ export default function DashboardClient({
       {/* 6. BRANDED QR CODE MODAL */}
       {showQRModal && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="qr-modal-title"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs"
           onClick={() => setShowQRModal(false)}
         >
@@ -461,8 +469,9 @@ export default function DashboardClient({
           >
             {/* Close Button */}
             <button
+              type="button"
               onClick={() => setShowQRModal(false)}
-              className="absolute top-4 right-4 text-[#777B87] hover:text-[#1D1D20] dark:hover:text-white p-1.5 rounded-lg bg-slate-100 dark:bg-[#181C28] transition-colors"
+              className="absolute top-4 right-4 text-[#777B87] hover:text-[#1D1D20] dark:hover:text-white p-1.5 rounded-lg bg-slate-100 dark:bg-[#181C28] transition-colors cursor-pointer"
               aria-label="Close"
             >
               <Icon icon={Cancel01Icon} size={16} />
@@ -472,7 +481,7 @@ export default function DashboardClient({
               <Icon icon={QrCodeIcon} size={20} />
             </div>
 
-            <h3 className="text-lg font-heading font-bold text-[#1D1D20] dark:text-[#F4F5F8] mb-1">
+            <h3 id="qr-modal-title" className="text-lg font-heading font-bold text-[#1D1D20] dark:text-[#F4F5F8] mb-1">
               Donation QR Code
             </h3>
             <p className="text-xs text-[#777B87] dark:text-[#949AA8] mb-4 max-w-xs leading-relaxed">

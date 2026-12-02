@@ -57,6 +57,7 @@ app.use(cookieParser());
 app.use(cors(corsOptions));
 
 const PORT = process.env.PORT || 5000;
+const HOST = process.env.HOST || "0.0.0.0";
 
 app.use((req, res, next) => {
   req.io = io; // Attach socket.io instance to request
@@ -100,7 +101,7 @@ io.on("connection", (socket) => {
 httpServer.keepAliveTimeout = 65000;
 httpServer.headersTimeout = 66000;
 
-httpServer.listen(PORT, () => {
-  console.log(`Server is listening at port ${PORT}...........`);
+httpServer.listen(PORT, HOST, () => {
+  console.log(`Server is listening at http://${HOST}:${PORT}...........`);
 });
 

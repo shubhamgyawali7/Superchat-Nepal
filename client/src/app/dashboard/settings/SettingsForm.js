@@ -407,8 +407,10 @@ export default function SettingsForm({ initialProfile }) {
                 >
                   <button
                     type="button"
+                    role="switch"
+                    aria-checked={formData.tts_enabled}
                     onClick={toggle("tts_enabled")}
-                    className={`relative w-12 h-6 rounded-full transition-colors ${
+                    className={`relative w-12 h-6 rounded-full transition-colors cursor-pointer ${
                       formData.tts_enabled ? "bg-[#FF4D0A]" : "bg-slate-300 dark:bg-zinc-700"
                     }`}
                     aria-label="Toggle text to speech"
@@ -445,12 +447,14 @@ export default function SettingsForm({ initialProfile }) {
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
+                      aria-label="Pick donor name color"
                       className="w-8 h-8 rounded-lg cursor-pointer bg-transparent border-0 p-0"
-                      value={formData.alert_text_color}
+                      value={colorForPicker(formData.alert_text_color)}
                       onChange={set("alert_text_color")}
                     />
                     <input
                       type="text"
+                      aria-label="Donor name hex color"
                       className={`${inputCls} font-mono`}
                       value={formData.alert_text_color}
                       onChange={set("alert_text_color")}
@@ -462,12 +466,14 @@ export default function SettingsForm({ initialProfile }) {
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
+                      aria-label="Pick amount color"
                       className="w-8 h-8 rounded-lg cursor-pointer bg-transparent border-0 p-0"
-                      value={formData.alert_amount_color}
+                      value={colorForPicker(formData.alert_amount_color)}
                       onChange={set("alert_amount_color")}
                     />
                     <input
                       type="text"
+                      aria-label="Amount hex color"
                       className={`${inputCls} font-mono`}
                       value={formData.alert_amount_color}
                       onChange={set("alert_amount_color")}
@@ -479,12 +485,14 @@ export default function SettingsForm({ initialProfile }) {
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
+                      aria-label="Pick message text color"
                       className="w-8 h-8 rounded-lg cursor-pointer bg-transparent border-0 p-0"
-                      value={formData.alert_message_color}
+                      value={colorForPicker(formData.alert_message_color)}
                       onChange={set("alert_message_color")}
                     />
                     <input
                       type="text"
+                      aria-label="Message text hex color"
                       className={`${inputCls} font-mono`}
                       value={formData.alert_message_color}
                       onChange={set("alert_message_color")}
@@ -496,12 +504,14 @@ export default function SettingsForm({ initialProfile }) {
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
+                      aria-label="Pick theme accent color"
                       className="w-8 h-8 rounded-lg cursor-pointer bg-transparent border-0 p-0"
-                      value={formData.theme_color}
+                      value={colorForPicker(formData.theme_color)}
                       onChange={set("theme_color")}
                     />
                     <input
                       type="text"
+                      aria-label="Theme accent hex color"
                       className={`${inputCls} font-mono`}
                       value={formData.theme_color}
                       onChange={set("theme_color")}
@@ -513,12 +523,14 @@ export default function SettingsForm({ initialProfile }) {
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
+                      aria-label="Pick card border color"
                       className="w-8 h-8 rounded-lg cursor-pointer bg-transparent border-0 p-0"
-                      value={formData.alert_border_color || formData.theme_color}
+                      value={colorForPicker(formData.alert_border_color || formData.theme_color)}
                       onChange={set("alert_border_color")}
                     />
                     <input
                       type="text"
+                      aria-label="Card border hex color"
                       className={`${inputCls} font-mono`}
                       value={formData.alert_border_color}
                       placeholder={formData.theme_color}

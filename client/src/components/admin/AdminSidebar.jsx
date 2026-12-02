@@ -70,6 +70,15 @@ export default function AdminSidebar() {
     setIsOpen(false);
   }, [pathname, currentTab]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
+
   return (
     <>
       {/* Mobile Top Header with Hamburger */}

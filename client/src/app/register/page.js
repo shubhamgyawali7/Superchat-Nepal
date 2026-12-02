@@ -51,41 +51,41 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white flex items-center justify-center px-4 py-12 relative selection:bg-violet-900">
+    <div className="min-h-screen bg-[#FAF7F1] dark:bg-[#0B0D13] text-[#1D1D20] dark:text-[#F4F5F8] flex items-center justify-center px-4 py-12 relative">
       <div className="w-full max-w-md">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-3 mb-8 justify-center">
+        <Link href="/" className="flex items-center gap-2.5 mb-8 justify-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/logo.png"
             alt="Superchat Nepal"
-            className="w-10 h-10 rounded-lg object-contain bg-violet-600"
+            className="w-9 h-9 rounded-xl object-contain bg-white border border-[#E5EAF1] dark:border-[#222736] p-1"
           />
-          <span className="text-xl font-heading font-black tracking-tight uppercase">
-            Superchat <span className="text-violet-400">Nepal</span>
+          <span className="text-lg font-heading font-extrabold tracking-tight">
+            Superchat <span className="text-[#FF4D0A]">Nepal</span>
           </span>
         </Link>
 
         {/* Card */}
-        <div className="bg-zinc-950 border border-zinc-800 rounded-2xl p-8 sm:p-10">
-          <div className="mb-8 text-center sm:text-left">
-            <h2 className="text-2xl sm:text-3xl font-heading font-black uppercase tracking-tight text-white mb-2">
+        <div className="bg-white dark:bg-[#131620] border border-[#E5EAF1] dark:border-[#222736] rounded-2xl p-6 sm:p-8 shadow-xs">
+          <div className="mb-6 text-center sm:text-left">
+            <h1 className="text-2xl font-heading font-extrabold tracking-tight text-[#1D1D20] dark:text-[#F4F5F8] mb-1.5">
               Join as a Streamer
-            </h2>
-            <p className="text-sm text-zinc-400 font-medium">
+            </h1>
+            <p className="text-xs sm:text-sm text-[#777B87] dark:text-[#949AA8]">
               Start accepting eSewa &amp; Khalti donations with live OBS alerts.
             </p>
           </div>
 
-          {error && (
-            <div className="mb-6 p-4 bg-zinc-900 border border-zinc-800 rounded-xl text-xs font-bold text-red-400 flex items-center gap-2">
+          {(error || authError) && (
+            <div className="mb-5 p-3.5 bg-red-50 dark:bg-red-500/10 border border-red-200/80 dark:border-red-500/20 rounded-xl text-xs font-semibold text-red-600 dark:text-red-400 flex items-center gap-2">
               <Icon icon={Alert01Icon} size={16} />
-              <span>{error}</span>
+              <span>{error || authError}</span>
             </div>
           )}
 
           {success && (
-            <div className="mb-6 p-4 bg-zinc-900 border border-zinc-800 rounded-xl text-xs font-bold text-emerald-400 flex items-center gap-2">
+            <div className="mb-5 p-3.5 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/20 rounded-xl text-xs font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
               <Icon icon={CheckmarkCircle01Icon} size={16} />
               <span>{success}</span>
             </div>
@@ -93,14 +93,15 @@ export default function RegisterPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-black uppercase tracking-wider text-zinc-400 mb-1.5">
+              <label htmlFor="register-username" className="block text-xs font-semibold uppercase tracking-wider text-[#777B87] dark:text-[#949AA8] mb-1.5">
                 Streamer Username
               </label>
               <input
+                id="register-username"
                 type="text"
                 name="username"
                 required
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-sm font-medium text-white placeholder-zinc-600 outline-none focus:border-zinc-600 transition-colors"
+                className="w-full bg-slate-50 dark:bg-[#181C28] border border-[#E5EAF1] dark:border-[#222736] focus:border-[#FF4D0A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#1D1D20] dark:text-[#F4F5F8] placeholder-[#777B87] outline-none transition-colors"
                 placeholder="e.g. gamer_nepal"
                 value={formData.username}
                 onChange={(e) => setFormData({ ...formData, username: e.target.value })}
@@ -108,15 +109,16 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-black uppercase tracking-wider text-zinc-400 mb-1.5">
+              <label htmlFor="register-email" className="block text-xs font-semibold uppercase tracking-wider text-[#777B87] dark:text-[#949AA8] mb-1.5">
                 Email Address
               </label>
               <input
+                id="register-email"
                 type="email"
                 name="email"
                 autoComplete="email"
                 required
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-sm font-medium text-white placeholder-zinc-600 outline-none focus:border-zinc-600 transition-colors"
+                className="w-full bg-slate-50 dark:bg-[#181C28] border border-[#E5EAF1] dark:border-[#222736] focus:border-[#FF4D0A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#1D1D20] dark:text-[#F4F5F8] placeholder-[#777B87] outline-none transition-colors"
                 placeholder="streamer@example.com"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -124,15 +126,16 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-black uppercase tracking-wider text-zinc-400 mb-1.5">
+              <label htmlFor="register-password" className="block text-xs font-semibold uppercase tracking-wider text-[#777B87] dark:text-[#949AA8] mb-1.5">
                 Password
               </label>
               <input
+                id="register-password"
                 type="password"
                 name="password"
                 autoComplete="new-password"
                 required
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-sm font-medium text-white placeholder-zinc-600 outline-none focus:border-zinc-600 transition-colors"
+                className="w-full bg-slate-50 dark:bg-[#181C28] border border-[#E5EAF1] dark:border-[#222736] focus:border-[#FF4D0A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#1D1D20] dark:text-[#F4F5F8] placeholder-[#777B87] outline-none transition-colors"
                 placeholder="••••••••"
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
@@ -140,15 +143,16 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-black uppercase tracking-wider text-zinc-400 mb-1.5">
+              <label htmlFor="register-confirm-password" className="block text-xs font-semibold uppercase tracking-wider text-[#777B87] dark:text-[#949AA8] mb-1.5">
                 Confirm Password
               </label>
               <input
+                id="register-confirm-password"
                 type="password"
                 name="confirmPassword"
                 autoComplete="new-password"
                 required
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-sm font-medium text-white placeholder-zinc-600 outline-none focus:border-zinc-600 transition-colors"
+                className="w-full bg-slate-50 dark:bg-[#181C28] border border-[#E5EAF1] dark:border-[#222736] focus:border-[#FF4D0A] rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#1D1D20] dark:text-[#F4F5F8] placeholder-[#777B87] outline-none transition-colors"
                 placeholder="••••••••"
                 value={formData.confirmPassword}
                 onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
@@ -158,16 +162,16 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-violet-600 hover:bg-violet-700 text-white py-4 rounded-xl text-xs font-black uppercase tracking-wider transition-colors disabled:opacity-50 mt-4"
+              className="w-full bg-[#FF4D0A] hover:bg-[#E04307] active:scale-98 text-white py-3 rounded-xl text-xs font-semibold transition-all shadow-xs disabled:opacity-50 mt-2 cursor-pointer"
             >
               {isLoading ? "Creating Account..." : "Register Streamer Account"}
             </button>
           </form>
 
-          <div className="mt-8 pt-6 border-t border-zinc-800 text-center">
-            <p className="text-xs text-zinc-400">
+          <div className="mt-6 pt-5 border-t border-[#E5EAF1] dark:border-[#222736] text-center">
+            <p className="text-xs text-[#777B87] dark:text-[#949AA8]">
               Already have an account?{" "}
-              <Link href="/login" className="text-violet-400 font-bold hover:text-violet-300">
+              <Link href="/login" className="text-[#FF4D0A] font-semibold hover:underline">
                 Sign In
               </Link>
             </p>

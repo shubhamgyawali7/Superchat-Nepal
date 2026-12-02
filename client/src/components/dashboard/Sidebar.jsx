@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
+import { useTheme } from "@/context/ThemeContext";
 import { motion, AnimatePresence } from "motion/react";
 import Icon from "@/components/common/Icon";
 import {
@@ -16,7 +17,8 @@ import {
   Menu01Icon,
   Cancel01Icon,
   Shield01Icon,
-  UserGroupIcon,
+  Sun01Icon,
+  Moon02Icon,
 } from "@hugeicons/core-free-icons";
 
 const menuItems = [
@@ -29,7 +31,21 @@ const menuItems = [
 export default function Sidebar() {
   const pathname = usePathname();
   const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
 
   const handleLogout = async () => {
     try {
@@ -52,17 +68,31 @@ export default function Sidebar() {
             Superchat<span className="text-[#FF4D0A]">.np</span>
           </span>
         </Link>
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="p-2 rounded-xl text-[#777B87] hover:text-[#1D1D20] dark:hover:text-white bg-slate-100 dark:bg-[#1A1E2B] transition-colors"
-          aria-label="Toggle Navigation"
-        >
-          <Icon icon={isOpen ? Cancel01Icon : Menu01Icon} size={18} />
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="p-2 rounded-xl text-[#777B87] hover:text-[#1D1D20] dark:hover:text-white bg-slate-100 dark:bg-[#1A1E2B] transition-colors cursor-pointer"
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            <Icon icon={theme === "dark" ? Sun01Icon : Moon02Icon} size={18} />
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            className="p-2 rounded-xl text-[#777B87] hover:text-[#1D1D20] dark:hover:text-white bg-slate-100 dark:bg-[#1A1E2B] transition-colors cursor-pointer"
+            aria-label="Toggle Navigation"
+            aria-expanded={isOpen}
+            aria-controls="dashboard-navigation-drawer"
+          >
+            <Icon icon={isOpen ? Cancel01Icon : Menu01Icon} size={18} />
+          </button>
+        </div>
       </div>
 
       {/* Sidebar Desktop Dock / Mobile Drawer */}
       <aside
+        id="dashboard-navigation-drawer"
         className={`fixed md:sticky top-0 left-0 z-50 md:z-30 w-64 md:w-20 h-screen bg-white dark:bg-[#11131A] border-r border-[#E5EAF1] dark:border-[#222736] flex flex-col justify-between py-6 px-3 select-none transition-transform duration-200 ease-in-out ${isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
           }`}
       >
@@ -105,6 +135,7 @@ export default function Sidebar() {
                     : "text-[#777B87] dark:text-[#949AA8] hover:text-[#1D1D20] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-[#181C28]"
                     }`}
                   aria-label={item.name}
+                  aria-current={isActive ? "page" : undefined}
                 >
                   <Icon icon={item.icon} size={20} className="shrink-0" />
                   <span className="md:hidden text-xs font-semibold whitespace-nowrap truncate">
@@ -162,33 +193,45 @@ export default function Sidebar() {
                   {user?.username || "Streamer"}
                 </p>
                 <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  OBS Active
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  OBS Ready
                 </p>
               </div>
             </div>
 
             <button
               onClick={handleLogout}
-              className="w-full py-2.5 px-3 rounded-xl text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 hover:bg-red-100 dark:hover:bg-red-500/20 text-xs font-semibold flex items-center justify-center gap-2 border border-red-200/60 dark:border-red-500/20 transition-colors"
+              className="w-full py-2.5 px-3 rounded-xl text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 hover:bg-red-100 dark:hover:bg-red-500/20 text-xs font-semibold flex items-center justify-center gap-2 border border-red-200/60 dark:border-red-500/20 transition-colors cursor-pointer"
             >
               <Icon icon={Logout01Icon} size={15} />
               <span>Sign Out</span>
             </button>
           </div>
 
-          {/* Desktop Dock Bottom: OBS Status, Profile & Logout */}
-          <div className="hidden md:flex flex-col items-center space-y-3.5 w-full pb-8">
-            {/* OBS Live Status Indicator */}
-            <div
-              className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group relative cursor-pointer"
-              title="OBS Status: Connected"
+          {/* Desktop Dock Bottom: Theme, OBS Link, Profile & Logout */}
+          <div className="hidden md:flex flex-col items-center space-y-3 w-full pb-4">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="w-10 h-10 rounded-xl text-[#777B87] dark:text-[#949AA8] hover:text-[#1D1D20] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#181C28] border border-transparent hover:border-[#E5EAF1] dark:hover:border-[#222736] flex items-center justify-center transition-colors group relative cursor-pointer"
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             >
-              <Icon icon={Radio01Icon} size={17} className="animate-pulse" />
+              <Icon icon={theme === "dark" ? Sun01Icon : Moon02Icon} size={18} />
               <span className="absolute left-[calc(100%+14px)] bg-zinc-900 text-white dark:bg-zinc-800 text-xs font-semibold px-2.5 py-1 rounded-md opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-md">
-                OBS Live: Connected
+                {theme === "dark" ? "Light Mode" : "Dark Mode"}
               </span>
-            </div>
+            </button>
+
+            <Link
+              href="/dashboard/settings"
+              className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group relative"
+              aria-label="OBS Alert Settings"
+            >
+              <Icon icon={Radio01Icon} size={17} />
+              <span className="absolute left-[calc(100%+14px)] bg-zinc-900 text-white dark:bg-zinc-800 text-xs font-semibold px-2.5 py-1 rounded-md opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-md">
+                OBS Alert Settings
+              </span>
+            </Link>
 
             {/* User Avatar */}
             <div className="relative group cursor-pointer">

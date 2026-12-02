@@ -10,8 +10,8 @@ import {
   Wallet01Icon,
   Search01Icon,
   Download01Icon,
-  FilterIcon,
-  Calendar01Icon,
+  ChartAverageIcon,
+  SparklesIcon,
 } from "@hugeicons/core-free-icons";
 
 export default function HistoryClient({ donations = [], username = "streamer" }) {
@@ -117,7 +117,7 @@ export default function HistoryClient({ donations = [], username = "streamer" })
           prefix="रू"
           value={metrics.avg.toLocaleString()}
           subtext="Per donation"
-          icon={Invoice01Icon}
+          icon={ChartAverageIcon}
           iconColor="text-sky-600 dark:text-sky-400"
           iconBg="bg-sky-50 dark:bg-sky-500/10"
         />
@@ -126,7 +126,7 @@ export default function HistoryClient({ donations = [], username = "streamer" })
           prefix="रू"
           value={metrics.max.toLocaleString()}
           subtext="Highest single donation"
-          icon={Wallet01Icon}
+          icon={SparklesIcon}
           iconColor="text-violet-600 dark:text-violet-400"
           iconBg="bg-violet-50 dark:bg-violet-500/10"
         />
@@ -143,6 +143,7 @@ export default function HistoryClient({ donations = [], username = "streamer" })
           />
           <input
             type="text"
+            aria-label="Search supporter or message"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search supporter or message..."
@@ -156,6 +157,7 @@ export default function HistoryClient({ donations = [], username = "streamer" })
           <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-[#181C28] px-3 py-1.5 rounded-xl border border-[#E5EAF1] dark:border-[#222736] text-xs">
             <span className="text-[#777B87] dark:text-[#949AA8] font-medium">Gateway:</span>
             <select
+              aria-label="Filter by payment gateway"
               value={selectedGateway}
               onChange={(e) => setSelectedGateway(e.target.value)}
               className="bg-transparent text-[#1D1D20] dark:text-[#F4F5F8] font-semibold outline-none cursor-pointer"
@@ -170,6 +172,7 @@ export default function HistoryClient({ donations = [], username = "streamer" })
           <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-[#181C28] px-3 py-1.5 rounded-xl border border-[#E5EAF1] dark:border-[#222736] text-xs">
             <span className="text-[#777B87] dark:text-[#949AA8] font-medium">Status:</span>
             <select
+              aria-label="Filter by payment status"
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
               className="bg-transparent text-[#1D1D20] dark:text-[#F4F5F8] font-semibold outline-none cursor-pointer"
@@ -251,6 +254,19 @@ export default function HistoryClient({ donations = [], username = "streamer" })
                           ? "Try adjusting your search query or filters to find what you are looking for."
                           : "Donation transactions from your live stream will appear here automatically."}
                       </p>
+                      {(searchQuery || selectedGateway !== "all" || selectedStatus !== "all") && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSearchQuery("");
+                            setSelectedGateway("all");
+                            setSelectedStatus("all");
+                          }}
+                          className="mt-2 px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-[#181C28] hover:bg-slate-200 dark:hover:bg-[#1E2333] border border-[#E5EAF1] dark:border-[#222736] text-xs font-semibold text-[#1D1D20] dark:text-[#F4F5F8] transition-colors cursor-pointer"
+                        >
+                          Clear Filters
+                        </button>
+                      )}
                     </div>
                   </td>
                 </tr>
