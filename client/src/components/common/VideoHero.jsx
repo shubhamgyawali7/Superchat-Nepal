@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/common/Icon";
@@ -21,6 +21,15 @@ const navigation = [
 
 export default function VideoHero({ user = null }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen]);
 
   return (
     <>
@@ -52,7 +61,7 @@ export default function VideoHero({ user = null }) {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="col-start-3 flex h-10 w-10 items-center justify-self-end rounded-lg border border-[#E9E4DB] bg-white text-[#1D1D20] md:hidden"
+            className="col-start-3 flex h-10 w-10 items-center justify-center justify-self-end rounded-lg border border-[#E9E4DB] bg-white text-[#1D1D20] md:hidden cursor-pointer"
           >
             <Icon icon={mobileMenuOpen ? Cancel01Icon : Menu01Icon} size={19} />
           </button>
@@ -64,7 +73,7 @@ export default function VideoHero({ user = null }) {
               {navigation.map(([label, href]) => (
                 <Link key={href} href={href} onClick={() => setMobileMenuOpen(false)} className="rounded-lg px-3 py-2.5 font-medium hover:bg-[#FFF0DF] hover:text-[#E8470A]">{label}</Link>
               ))}
-              <div className="mt-2 grid grid-cols-2 gap-2 border-t border-[#E9E4DB] pt-3">
+              <div className={`mt-2 grid gap-2 border-t border-[#E9E4DB] pt-3 ${user ? "grid-cols-1" : "grid-cols-2"}`}>
                 {!user && <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="rounded-lg border border-[#E9E4DB] bg-white px-3 py-2.5 text-center font-semibold">Log in</Link>}
                 <Link href={user ? "/dashboard" : "/register"} onClick={() => setMobileMenuOpen(false)} className="rounded-lg bg-[#FF4D0A] px-3 py-2.5 text-center font-semibold text-white">{user ? "Dashboard" : "Get started"}</Link>
               </div>

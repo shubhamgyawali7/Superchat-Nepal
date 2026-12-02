@@ -126,9 +126,10 @@ export default function DonationForm({ streamer }) {
                 <span className="text-2xl font-heading font-bold" style={{ color: themeColor }}>रु</span>
                 <input
                   type="number"
+                  inputMode="numeric"
                   value={amount}
                   aria-label="Donation amount in Nepali rupees"
-                  className="w-40 bg-transparent text-center text-5xl font-heading font-extrabold tracking-tight text-[#211d1a] outline-none placeholder:text-[#c8bbaa]"
+                  className="w-40 bg-transparent text-center text-5xl font-heading font-extrabold tracking-tight text-[#211d1a] outline-none placeholder:text-[#c8bbaa] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                   placeholder="100"
                   min="10"
                   max="100000"
@@ -177,10 +178,11 @@ export default function DonationForm({ streamer }) {
           {/* Supporter Name & Message */}
           <div className="space-y-4">
             <div>
-              <label className="mb-2 block text-sm font-bold text-[#29231e]">
+              <label htmlFor="supporter-name" className="mb-2 block text-sm font-bold text-[#29231e]">
                 Your name
               </label>
               <input
+                id="supporter-name"
                 type="text"
                 placeholder="e.g. Biraj, NepaliGamer"
                 className="w-full rounded-xl border border-[#e8e1d7] bg-[#fffdfa] px-4 py-3 text-sm font-medium text-[#29231e] placeholder:text-[#a69a8d] outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
@@ -196,7 +198,7 @@ export default function DonationForm({ streamer }) {
 
             <div>
               <div className="flex justify-between items-center mb-2">
-                <label className="text-sm font-bold text-[#29231e]">
+                <label htmlFor="supporter-message" className="text-sm font-bold text-[#29231e]">
                   Message for the stream
                 </label>
                 <span className="text-xs tabular-nums text-[#887d72]">
@@ -204,6 +206,7 @@ export default function DonationForm({ streamer }) {
                 </span>
               </div>
               <textarea
+                id="supporter-message"
                 placeholder="Write a message to be read aloud on stream…"
                 rows={4}
                 className="w-full resize-none rounded-xl border border-[#e8e1d7] bg-[#fffdfa] px-4 py-3 text-sm font-medium text-[#29231e] placeholder:text-[#a69a8d] outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
@@ -214,12 +217,13 @@ export default function DonationForm({ streamer }) {
                   if (errors.message) setErrors((prev) => ({ ...prev, message: null }));
                 }}
               />
+              {errors.message && <p className="mt-1.5 text-xs font-semibold text-red-600">{errors.message}</p>}
             </div>
           </div>
 
           {/* Gateway Selector */}
           <div>
-            <label className="mb-1 block text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: themeColor }}>Step 2</label>
+            <p className="mb-1 block text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: themeColor }}>Step 2</p>
             <p className="mb-3 text-base font-bold text-[#29231e]">
               Choose your payment
             </p>
@@ -228,13 +232,13 @@ export default function DonationForm({ streamer }) {
                 type="button"
                 onClick={() => setPaymentMethod("esewa")}
                 aria-pressed={paymentMethod === "esewa"}
-                className={`rounded-xl border p-4 text-left transition ${paymentMethod === "esewa"
+                className={`rounded-xl border p-4 text-left transition cursor-pointer ${paymentMethod === "esewa"
                     ? "ring-2"
                     : "border-[#e8e1d7] bg-white hover:border-slate-300"
                   }`}
                 style={
                   paymentMethod === "esewa"
-                    ? { borderColor: themeColor, backgroundColor: `${themeColor}0D`, outlineColor: themeColor }
+                    ? { borderColor: themeColor, backgroundColor: `${themeColor}0D`, "--tw-ring-color": themeColor }
                     : {}
                 }
               >
@@ -254,13 +258,13 @@ export default function DonationForm({ streamer }) {
                 type="button"
                 onClick={() => setPaymentMethod("khalti")}
                 aria-pressed={paymentMethod === "khalti"}
-                className={`rounded-xl border p-4 text-left transition ${paymentMethod === "khalti"
+                className={`rounded-xl border p-4 text-left transition cursor-pointer ${paymentMethod === "khalti"
                     ? "ring-2"
                     : "border-[#e8e1d7] bg-white hover:border-slate-300"
                   }`}
                 style={
                   paymentMethod === "khalti"
-                    ? { borderColor: themeColor, backgroundColor: `${themeColor}0D`, outlineColor: themeColor }
+                    ? { borderColor: themeColor, backgroundColor: `${themeColor}0D`, "--tw-ring-color": themeColor }
                     : {}
                 }
               >

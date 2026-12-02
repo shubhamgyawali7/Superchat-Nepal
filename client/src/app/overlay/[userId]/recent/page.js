@@ -97,7 +97,7 @@ export default function RecentDonationsOverlay() {
   }, [userId]);
 
   return (
-    <div className="w-screen h-screen bg-transparent overflow-hidden p-4">
+    <div className="obs-overlay-root w-screen h-screen bg-transparent overflow-hidden p-4">
       <RecentDonations
         donations={donations}
         count={settings.count}

@@ -65,6 +65,10 @@ body {
   overflow-x: hidden;
 }
 
+body:has(.obs-overlay-root) {
+  background: transparent;
+}
+
 /* Tailwind's small text utilities are used for most interface copy here. */
 .text-xs {
   font-size: var(--text-caption-size);

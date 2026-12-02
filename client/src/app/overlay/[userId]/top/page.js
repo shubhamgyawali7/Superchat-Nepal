@@ -101,15 +101,18 @@ export default function TopDonationsOverlay() {
 
   return (
     <div
-      className="w-full min-h-screen bg-transparent overflow-hidden flex flex-col items-center justify-start p-4 select-none"
+      className="obs-overlay-root w-full min-h-screen bg-transparent overflow-hidden flex flex-col items-center justify-start p-4 select-none"
       style={{ fontFamily: settings.fontFamily }}
     >
       {topDonations.length > 0 && (
         <div className="w-full max-w-[360px]">
           <div className="flex items-center justify-between mb-4 px-2">
             <div className="flex items-center gap-2">
-              <Icon icon={Tv01Icon} size={18} className="text-violet-400" />
-              <h2 className="text-base font-black uppercase tracking-wider text-white">
+              <Icon icon={Tv01Icon} size={18} style={{ color: settings.themeColor }} />
+              <h2
+                className="text-base font-black uppercase tracking-wider"
+                style={{ color: settings.textColor }}
+              >
                 Top Supporters
               </h2>
             </div>
@@ -123,7 +126,11 @@ export default function TopDonationsOverlay() {
               return (
                 <div
                   key={d.id || index}
-                  className="relative rounded-xl p-3 flex items-center justify-between border border-zinc-800 bg-zinc-950 transition-colors"
+                  className="relative rounded-xl p-3 flex items-center justify-between border transition-colors"
+                  style={{
+                    backgroundColor: settings.bgColor,
+                    borderColor: settings.borderColor || settings.themeColor || "#27272a",
+                  }}
                 >
                   <div className="flex items-center gap-3 min-w-0 pr-3">
                     <div className="w-6 h-6 rounded bg-zinc-800 border border-zinc-700 flex items-center justify-center font-bold text-xs shrink-0 text-white">

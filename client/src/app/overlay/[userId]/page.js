@@ -84,7 +84,10 @@ function playChime() {
 // Built-in Celebration Icon that NEVER fails or displays broken content (No emojis, No gradients, No shadows)
 function CelebrationBadge({ themeColor }) {
   return (
-    <div className="flex items-center justify-center w-16 h-16 my-2 rounded-2xl bg-zinc-900 border border-zinc-800 text-violet-400">
+    <div
+      className="flex items-center justify-center w-16 h-16 my-2 rounded-2xl bg-zinc-900 border border-zinc-800"
+      style={{ color: themeColor || "#FF4D0A" }}
+    >
       <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
         <path d="M13.73 21a2 2 0 0 1-3.46 0" />
@@ -234,7 +237,7 @@ export default function OverlayPage() {
 
   return (
     <div
-      className={`w-screen h-screen bg-transparent overflow-hidden flex flex-col p-6 ${
+      className={`obs-overlay-root w-screen h-screen bg-transparent overflow-hidden flex flex-col p-6 ${
         POSITION_CLASSES[settings.alertPosition] || POSITION_CLASSES.top
       }`}
       style={{ fontFamily: settings.alertFontFamily }}
@@ -266,9 +269,13 @@ export default function OverlayPage() {
             <CelebrationBadge themeColor={settings.themeColor} />
           )}
 
-          {/* Main Card (No gradients, No shadows, No colored borders) */}
+          {/* Main Card */}
           <div
-            className="w-full rounded-2xl p-6 sm:p-7 text-center border border-zinc-800 bg-zinc-950 transition-all"
+            className="w-full rounded-2xl p-6 sm:p-7 text-center border transition-all"
+            style={{
+              backgroundColor: settings.alertBgColor || "rgba(11, 15, 25, 0.92)",
+              borderColor: borderColor || "#27272a",
+            }}
           >
             {/* Header pill */}
             <div
@@ -285,7 +292,8 @@ export default function OverlayPage() {
 
             {/* Supporter Name */}
             <h1
-              className="text-3xl sm:text-4xl font-black uppercase tracking-tight truncate mb-2 text-white"
+              className="text-3xl sm:text-4xl font-black uppercase tracking-tight truncate mb-2"
+              style={{ color: settings.alertTextColor || "#ffffff" }}
             >
               {alert.sender}
             </h1>
@@ -293,7 +301,8 @@ export default function OverlayPage() {
             {/* Amount Badge */}
             <div className="flex justify-center mb-4">
               <div
-                className="px-6 py-2 rounded-xl font-black text-3xl sm:text-4xl border border-zinc-800 bg-zinc-900 text-emerald-400 flex items-center gap-2"
+                className="px-6 py-2 rounded-xl font-black text-3xl sm:text-4xl border border-zinc-800 bg-zinc-900/90 flex items-center gap-2"
+                style={{ color: settings.alertAmountColor || "#34d399" }}
               >
                 <span>रू</span>
                 <span>{alert.amount}</span>
@@ -303,7 +312,8 @@ export default function OverlayPage() {
             {/* Message Bubble */}
             {alert.message && (
               <div
-                className="px-5 py-3 rounded-xl border border-zinc-800 bg-zinc-900 text-base sm:text-lg font-medium leading-relaxed italic text-zinc-200"
+                className="px-5 py-3 rounded-xl border border-zinc-800 bg-zinc-900/80 text-base sm:text-lg font-medium leading-relaxed italic"
+                style={{ color: settings.alertMessageColor || "#f1f5f9" }}
               >
                 &ldquo;{alert.message}&rdquo;
               </div>

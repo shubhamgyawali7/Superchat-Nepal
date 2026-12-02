@@ -33,9 +33,10 @@ export default function RecentDonations({
       style={{ fontFamily }}
     >
       <div className="flex items-center gap-2 mb-2 px-1">
-        <span className="w-2 h-2 rounded-full bg-zinc-600" />
+        <span className="w-2 h-2 rounded-full" style={{ backgroundColor: accent }} />
         <p
-          className="text-[11px] font-black uppercase tracking-[0.2em] text-white"
+          className="text-[11px] font-black uppercase tracking-[0.2em]"
+          style={{ color: textColor }}
         >
           Recent Supporters
         </p>
@@ -45,24 +46,28 @@ export default function RecentDonations({
         {donations.slice(0, count).map((d, i) => (
           <div
             key={d.id || i}
-            className="flex items-center justify-between gap-3 bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 rounded-xl"
+            className="flex items-center justify-between gap-3 border px-3.5 py-2.5 rounded-xl"
+            style={{ backgroundColor: bgColor, borderColor: border }}
           >
             <div className="flex-1 min-w-0">
               <p
-                className="font-bold text-xs truncate leading-snug text-white"
+                className="font-bold text-xs truncate leading-snug"
+                style={{ color: textColor }}
               >
                 {d.supporter_name}
               </p>
               {d.message && (
                 <p
-                  className="text-[10px] truncate italic text-zinc-400"
+                  className="text-[10px] truncate italic"
+                  style={{ color: messageColor }}
                 >
                   &ldquo;{d.message}&rdquo;
                 </p>
               )}
             </div>
             <span
-              className="text-xs font-black whitespace-nowrap text-emerald-400"
+              className="text-xs font-black whitespace-nowrap"
+              style={{ color: amountColor }}
             >
               रू {d.amount}
             </span>
